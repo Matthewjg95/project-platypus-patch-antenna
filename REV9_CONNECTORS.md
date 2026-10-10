@@ -86,6 +86,45 @@ stub on the feed (≈0.036 λg) — negligible at 2.4 GHz.
 - V-cut invalid_outline ×8 and isolated RF_IN patch copper — same as Rev 8, waive.
 - u.FL pad1 connects to the feed neck via zone fill — confirm connection after GUI refill.
 
+## Fab order — NextPCB bare panel (decided 2026-10-10)
+
+Ordered on the Tindie × NextPCB voucher, which covers bare-board fabrication only, so
+the connectors are hand-soldered. Upload `rev9_gerbers_jlcpcb.zip` (standard Gerber +
+drill; the name is historical). DFM pre-check: `rev9_fab/2026-09-14_Report.pdf` (HQDFM).
+
+| Setting | Value | Source |
+|---|---|---|
+| Panel | 174 × 210 mm, 5 pcs, V-cut lines on Edge.Cuts | as DFM-checked |
+| Material | FR-4 TG135, 1.6 mm, 2-layer, 1 oz outer copper | same as the Rev 7.13.1 order |
+| Surface finish | **HASL with lead** | see below |
+| Vias | tented | same as Rev 7.13.1 |
+| Solder mask / silk | green / white | 2026-09-14 pre-order pass; the panel silk no longer names a colour |
+| Stencil | none | hand assembly |
+
+### Why leaded HASL, not ENIG
+
+- **Rev 7.13.1 was leaded HASL.** The JLCPCB order reads "HASL(with lead)". The ENIG in
+  the older docs was the specification, never what was ordered. Matching it keeps the
+  finish constant across the Rev 7.13 → Rev 9 comparison. Within a panel all nine boards
+  share one finish, so A/B/C comparisons are unaffected either way.
+- **Hand assembly.** Pre-tinned pads are the easiest finish to hand-solder and rework,
+  the u.FL especially. Leaded solder melts at 183 °C against ~217–227 °C for lead-free:
+  less heat on the board, a flatter coat, better wetting.
+- **The RF effect is negligible at 2.4 GHz.** On FR-4 (tan δ ≈ 0.02) dielectric loss
+  dominates, and the finish only covers exposed copper, 9.6 % of the board per the HQDFM
+  report. If anything, ENIG's nickel layer is slightly lossier than solder on exposed
+  conductors.
+- **RoHS does not apply to validation boards that are not sold.** Revisit before the
+  Tindie pilot batch: boards that are sold may need lead-free HASL or ENIG.
+
+**ENIG is the right call instead** for stencil-and-reflow assembly of the SMT connectors
+(HASL's domed pads can tilt the u.FL), for any leadless part (an ESP32 module, the
+ADL5920), or for the pilot batch (RoHS, and gold does not tarnish on the bare patches).
+
+**Consequence for the mask experiment:** the column-1 bare patches will be HASL-coated
+(silver, slightly uneven), not gold as `REV8_PLAN.md` describes. They still identify
+themselves against the masked columns. Log the finish with the VNA milestone M3 sweeps.
+
 ## Open items
 
 - [ ] GUI review: fill zones (B), inspect connector cluster at 2× zoom

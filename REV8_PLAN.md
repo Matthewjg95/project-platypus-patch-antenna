@@ -180,6 +180,9 @@ FEED_A/B/C    priority 1   GND_PANEL    priority 0   CONN_GND_*  priority 0
 4. Re-export gerbers to `gerbers/` and re-zip for JLCPCB.
 
 ## Fab order (JLCPCB)
+*Never ordered: Rev 9 superseded Rev 8, and its order spec (leaded HASL, not ENIG) is in
+`REV9_CONNECTORS.md` § Fab order.*
+
 Purple mask, white silk, ENIG, FR4 1.6 mm, 2-layer. 3×3 panel 174 × 210 mm. V-cut on
 GM1 between all rows and columns. No mask on patch copper. MMCX slots 3.5 × 4.5 mm routed.
 
