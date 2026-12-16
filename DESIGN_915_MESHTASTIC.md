@@ -60,7 +60,7 @@ between two nodes; a NanoVNA (on the roadmap) makes it a 5-minute S11 sweep inst
 - 3 variants stack into a 1×3 V-scored panel ~130 × 345 mm, or 2×3 (~260 × 345) for
   bracket + spare. Both exceed JLCPCB's 70 mm V-cut minimum in both axes. V-cuts on
   Edge.Cuts (GM1), keep-all-islands ground — all per the Rev 8 playbook.
-- Solder mask: **openings over the patch** (bare ENIG radiator) — carry the Rev 8 fix.
+- Solder mask: **openings over the patch** (bare radiator) — carry the Rev 8 fix.
   At 0.4 % bandwidth we cannot afford unmodelled mask detune.
 - Mounting: keep the M3 hole pattern idea, sized for a mast clamp / zip ties instead of
   the M5Tab5 pattern.

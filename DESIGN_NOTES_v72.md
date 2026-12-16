@@ -18,7 +18,7 @@ A panelised 2.4 GHz microstrip patch antenna PCB designed for external antenna i
 | Individual board | 58 × 70 mm |
 | Substrate | FR4, h = 1.6 mm, εr = 4.4, tan δ = 0.02 |
 | Copper layers | 2 (F.Cu patch + feed, B.Cu full ground plane) |
-| Surface finish | ENIG |
+| Surface finish | ENIG as specified — **ordered as HASL with lead** (see Critical Fabrication Requirements) |
 | Solder mask | **Purple** |
 | Silkscreen | **White** (both sides) |
 | Panelisation | V-score between boards (2 score lines) |
@@ -150,6 +150,7 @@ The three boards share a single continuous `Edge.Cuts` outline (one panel). V-sc
 
 - **No solder mask on patch copper** — solder mask over the radiating element changes εr_eff and shifts the resonant frequency. Specify a solder mask opening over the patch polygon on each board (the Gerbers include this as a B.Mask opening).
 - **ENIG finish** — required for RF performance. HASL creates uneven surface topology under the connector pads and patch copper.
+  > **Correction (2026-10-10):** Rev 7.13.1 was ordered with HASL (with lead), not ENIG, and the boards work. At 2.4 GHz on FR-4 the finish's RF effect is negligible; it matters for assembly flatness, not performance. See `REV9_CONNECTORS.md` § Fab order.
 - **Purple solder mask** — select in JLCPCB order form. No extra cost for 2-layer boards. Turnaround +2 days vs green.
 - **White silkscreen** — default for purple mask, no action needed.
 
@@ -167,7 +168,7 @@ M3 NPTPH holes (3.2 mm drill, no plating) in a 44 mm square pattern, 7 mm from e
 | H1–H4 | M3 × 6 mm socket head cap screw | 4 | Nylon preferred for RF isolation |
 | H1–H4 | M3 nylon standoff, 5 mm | 4 | Between this PCB and M5Tab5 |
 | — | SMP male to MMCX male pigtail, RG178, 100 mm | 1 | Pasternack, Amazon |
-| PCB | This file, JLCPCB 2-layer | 1 panel (3 boards) | Purple, ENIG |
+| PCB | This file, JLCPCB 2-layer | 1 panel (3 boards) | Purple, HASL with lead (as ordered) |
 
 **Note:** Order 2 panels (10 boards) for testing redundancy. At JLCPCB pricing this is approximately $8–12 shipped.
 
@@ -207,7 +208,7 @@ All values are estimates based on standard FR4 patch theory. Actual performance 
 
 ## Next Steps After Receipt
 
-1. **Visual inspection** — confirm purple mask, white silk, ENIG finish, MMCX notch clean
+1. **Visual inspection** — confirm purple mask, white silk, HASL finish (as ordered), MMCX notch clean
 2. **VNA measurement** — if available, measure S11 on each board before RF testing. Resonance within ±50 MHz of 2.4 GHz is acceptable without rework
 3. **Connector installation** — solder J1 (MMCX 135-3711-801) with paste and reflow or careful iron work. Pads are small — use flux
 4. **RF switch** — confirm M5Tab5 GPIO for antenna switching (external vs chip antenna). Check Tab5 schematic for GPIO number controlling the RF switch on the ESP32-C6-MINI-1U

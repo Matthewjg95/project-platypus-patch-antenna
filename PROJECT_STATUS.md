@@ -1,6 +1,6 @@
 # Project Platypus — Status & Transfer Guide
 
-*Last updated 2026-09-14. This file exists so the whole project moves between machines
+*Last updated 2026-10-10. This file exists so the whole project moves between machines
 with one `git clone` and no tribal knowledge. Everything below is in this repo.*
 
 ## What this project is
@@ -17,23 +17,23 @@ controlled re-test — do not cite it. Bench characterisation plan: `VNA_TEST_PL
 
 | Revision | File(s) | State |
 |---|---|---|
-| **Rev 7.13.1** | `patch_antenna_smp.kicad_pcb` (+`.kicad_pro`, `.kicad_dru`), `gerbers/`, `gerbers.zip`, `DRC7.13.1.rpt` | **Manufactured.** 1×3 panel, edge-launch MMCX. Never edit in place. |
+| **Rev 7.13.1** | `patch_antenna_smp.kicad_pcb` (+`.kicad_pro`, `.kicad_dru`), `gerbers/`, `gerbers.zip`, `DRC7.13.1.rpt` | **Manufactured** at JLCPCB with a leaded HASL finish (not the ENIG the older docs specify). 1×3 panel, edge-launch MMCX. Never edit in place. |
 | **Rev 8** | `patch_antenna_smp_rev8.*`, `REV8_PLAN.md`, snapshots in `rev8_backups/` | Complete + DRC-verified. 3×3 panel 174×210 mm, V-cuts on Edge.Cuts, keep-all-islands ground, bigger MMCX pads, mask experiment (left column bare / two masked). Superseded by Rev 9 for ordering. |
-| **Rev 9** | `patch_antenna_smp_rev9.*`, `REV9_CONNECTORS.md`, snapshots in `rev9_backups/`, fab package `rev9_fab/` + `rev9_gerbers_jlcpcb.zip` | Complete + DRC-verified. Dual SMT lands per board: Hirose U.FL (JUA–JUI) + Würth vertical MMCX (JMA–JMI), no notches. **This is the revision to order.** |
+| **Rev 9** | `patch_antenna_smp_rev9.*`, `REV9_CONNECTORS.md`, snapshots in `rev9_backups/`, fab package `rev9_fab/` + `rev9_gerbers_jlcpcb.zip` | Complete + DRC-verified. Dual SMT lands per board: Hirose U.FL (JUA–JUI) + Würth vertical MMCX (JMA–JMI), no notches. **This is the revision to order.** Called **Rev 2** in `MILESTONES.md` and the Tindie × NextPCB paperwork — same board. |
 | **915 MHz** | `DESIGN_915_MESHTASTIC.md` | Design study done, KiCad board not started. Key: 3-length bracket panel (FR4 εr tolerance vs 3.7 MHz bandwidth). |
 
 ## Pending / open decisions
 
-1. **Rev 9 fabrication order** — package is upload-ready. Funding (see
-   `MILESTONES.md`): the Tindie × NextPCB vouchers ($30/mo ×3 + shipping) cover
-   **standalone PCB fabrication at NextPCB only — not PCBA**; the separate $20
-   JLCPCB credit can offset a JLCPCB assembly order. Options: (a) NextPCB
-   bare-panel run on the voucher + hand-solder connectors, or (b) JLCPCB PCBA —
-   u.FL from their library (Hirose **C88373**), Würth MMCX via Global Sourcing
-   (~$4–5/pc, +1 wk) or hand-soldered. Population map in `rev9_fab/BOM_rev9.csv`
-   / `CPL_rev9.csv` (MMCX cols 1&3, u.FL col 2). If using JLC assembly, check
-   connector rotations in their preview (u.FLs are at −90°). Per MILESTONES.md,
-   any new spin beyond this must be justified by measurement, not coupon availability.
+1. **Rev 9 fabrication order** — **decided 2026-10-10: NextPCB bare panel on the
+   voucher, leaded HASL, connectors hand-soldered.** Spec and rationale in
+   `REV9_CONNECTORS.md` § Fab order. Funding (see `MILESTONES.md`): the Tindie × NextPCB
+   vouchers ($30/mo ×3 + shipping) cover **standalone PCB fabrication at NextPCB only —
+   not PCBA**. The option not taken, kept for a later assembled batch: JLCPCB PCBA on the
+   separate $20 JLCPCB credit — u.FL from their library (Hirose **C88373**), Würth MMCX
+   via Global Sourcing (~$4–5/pc, +1 wk) or hand-soldered; check connector rotations in
+   their preview (u.FLs are at −90°). Population map in `rev9_fab/BOM_rev9.csv` /
+   `CPL_rev9.csv` (MMCX cols 1&3, u.FL col 2). Per MILESTONES.md, any new spin beyond
+   this must be justified by measurement, not coupon availability.
 2. **VNA milestones** (`VNA_TEST_PLAN.md`): buy a NanoVNA-V2 Plus4 / LiteVNA-64 (NOT
    the original NanoVNA); M1–M2 on the Rev 7.13 boards settle the patch-A connector
    question and the Rin_edge assumption. M5 (gain/pattern) uses the work radar bench —

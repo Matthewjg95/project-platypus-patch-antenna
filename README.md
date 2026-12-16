@@ -22,7 +22,7 @@ DFM, repeatable RF testing, and pilot-readiness evidence. Later support rounds
 may be redirected to Platypus One carrier-board fabrication if the antenna
 converges without another justified spin. See [`MILESTONES.md`](MILESTONES.md).
 
-> Board photos: the panel is purple ENIG and photographs beautifully — see the Hackster
+> Board photos: the panel is purple with a leaded HASL finish and photographs beautifully — see the Hackster
 > project this repo accompanies.
 
 ---
@@ -52,7 +52,7 @@ model is doing what the math claims.
 
 ## Design math (all first-principles)
 
-Substrate: FR4, h = 1.6 mm, εr = 4.4, tan δ ≈ 0.02, 2 layers, ENIG.
+Substrate: FR4, h = 1.6 mm, εr = 4.4, tan δ ≈ 0.02, 2 layers.
 
 ```
 Patch width      W = c/(2f₀)·√(2/(εr+1))                    = 38.04 mm
@@ -87,7 +87,11 @@ than the feed is a common mistake that creates spurious resonances and spoils th
 
 ## Manufacturing notes (learned on real hardware)
 
-- **ENIG is required** — HASL's uneven surface degrades RF pads.
+- **The finish is an assembly choice, not an RF one.** Rev 7.13.1 was built on leaded
+  HASL and works; the earlier "ENIG is required" note was wrong. At 2.4 GHz on FR-4 the
+  finish's effect is lost in the substrate's dielectric loss. HASL's domed pads are fine
+  for hand-soldering; choose ENIG to stencil and reflow fine SMT parts. Rev 9 decision:
+  [`REV9_CONNECTORS.md`](REV9_CONNECTORS.md) § Fab order.
 - JLCPCB parses V-score geometry from **Edge.Cuts/GM1 only** — order notes and
   Dwgs.User lines are ignored. Their V-cut minimum panel size is 70 × 70 mm.
 - The Edge.Cuts outline must be closed loops with exactly two segments per vertex; the
@@ -110,7 +114,7 @@ gerbers/  +  gerbers.zip         Rev 7.13.1 fab package as manufactured (JLCPCB)
 DRC7.13.1.rpt                    DRC report of the manufactured revision
 patch_antenna_smp_rev8.*         Rev 8 — 3×3 panel respin (lessons-learned; superseded)
 patch_antenna_smp_rev9.*         Rev 9 — dual SMT connector lands (u.FL + MMCX); current
-rev9_fab/ + rev9_gerbers_jlcpcb.zip   Rev 9 JLCPCB fab+assembly package (BOM/CPL included)
+rev9_fab/ + rev9_gerbers_jlcpcb.zip   Rev 9 fab package (ordering bare at NextPCB; BOM/CPL for a JLCPCB assembly run)
 rev8_backups/, rev9_backups/     Staged design snapshots (rollback points)
 REV8_PLAN.md, REV9_CONNECTORS.md Revision change logs & design decisions
 DESIGN_915_MESHTASTIC.md         915 MHz Meshtastic/LoRa patch — design study
@@ -129,7 +133,8 @@ BOM/Links.txt                    Component sourcing
 | H1–H4 | M3 × 6 mm screw + 5 mm nylon standoff | Nylon preferred for RF isolation |
 | — | Pigtail: SMP-male → MMCX-male, RG178, ~100 mm | Host-device dependent |
 
-**Fab settings:** 2-layer FR4 1.6 mm, ENIG, purple mask, white silk,
+**Fab settings (Rev 7.13.1, as ordered at JLCPCB):** 2-layer FR-4 TG135, 1.6 mm, 1 oz
+outer copper, HASL with lead, purple mask, white silk, tented vias, 5 pcs,
 V-score at 70 mm and 140 mm from panel top.
 
 ## License
